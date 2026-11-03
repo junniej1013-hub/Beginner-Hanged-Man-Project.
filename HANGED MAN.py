@@ -1,15 +1,18 @@
 import random
 from pathlib import Path
-File_Path=Path(r(input("Your path to words.txt")))
+File_Path=Path(input("Your path to words.txt"))
 Valid_Words=[]
-Difficulty= int(input("How long do you want the word to be? "))
-while Difficulty <1:
-    Difficulty= int(input("Please choose a word length of at least 1. "))
-with open (File_Path)as file:
-    for line in file:
-        word=line.strip()
-        if len(word)==Difficulty:
-            Valid_Words.append(word)
+while not Valid_Words:
+    Difficulty= int(input("How long do you want the word to be? "))
+    while Difficulty <1:
+        Difficulty= int(input("Please choose a word length of at least 1. "))
+    with open (File_Path)as file:
+        for line in file:
+            word=line.strip()
+            if len(word)==Difficulty:
+                Valid_Words.append(word)
+    if not Valid_Words:
+        print(f"There are no {Difficulty}-letter words in the list. Please choose another length.")
 Random_Word=random.choice(Valid_Words)
 Word_To_Be_Guessed_List=[]
 for char in Random_Word:
@@ -39,7 +42,7 @@ while (Lives>0) & ("_" in Progress_Tracker):
         print(f"Lives left: {Lives}")
 if "_" in Progress_Tracker:
     print("You lost!")
+else:
     print("You win!")
-
-    print(f"Lives left: {Lives}") 
-    print(f"The word was {Random_Word}")
+    print(f"Lives left: {Lives}")
+print(f"The word was {Random_Word}")
